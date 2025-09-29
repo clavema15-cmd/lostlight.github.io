@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lost Light</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #0d1b2a;
+      padding: 15px;
+      font-size: 26px;
+      font-weight: bold;
+      color: #00d4ff;
+      text-shadow: 2px 2px 5px black;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #ffe600;
+      text-shadow: 1px 1px 4px black;
+    }
+    .personajes, .escenarios {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px auto;
+      flex-wrap: wrap;
+    }
+    .personaje, .escenario {
+      border: 3px solid #fff;
+      border-radius: 15px;
+      padding: 10px;
+      width: 170px;
+      height: auto;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .personaje img, .escenario img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .personaje:hover, .escenario:hover {
+      border-color: #00e756;
+      transform: scale(1.05);
+      box-shadow: 0 0 12px #00ffcc;
+    }
+    .seleccionado {
+      border-color: gold !important;
+      box-shadow: 0 0 15px gold;
+    }
+    .descripcion {
+      font-size: 14px;
+      color: #f0f0f0;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 5px;
+      border-radius: 8px;
+    }
+    #resultado {
+      margin-top: 30px;
+      font-size: 22px;
+      font-weight: bold;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 10px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <header>🎮 Lost light</header>
+  <section class="historia">
+    <h2>🌌 Historia del Juego</h2>
+    <p>
+      Hace mucho tiempo, el mundo estaba lleno de armonía gracias a una luz sagrada que iluminaba cada rincón de la tierra. Pero un día, esa luz fue robada por criaturas oscuras que surgieron desde lo más profundo de las sombras. El mundo quedó cubierto de tinieblas, los pueblos cayeron en desesperanza y los monstruos comenzaron a gobernar cada territorio.
+De entre todos, un héroe fue elegido. Un joven guerrero portador de un espíritu valiente y un corazón lleno de esperanza. Su misión es clara: recuperar la luz del mundo.
+Para hacerlo, deberá enfrentarse a las criaturas que custodian los fragmentos de esa luz: monstruos terribles que representan el miedo, la ira y la oscuridad que habita en los corazones de los hombres. Cada victoria acercará al héroe a restaurar el brillo que alguna vez mantuvo la vida en equilibrio.
+El camino no será fácil: tendrá que recorrer bosques oscuros, montañas desoladas, desiertos malditos y templos olvidados. En cada lugar encontrará enemigos cada vez más fuertes, hasta llegar al guardián supremo de la oscuridad, aquel que mantiene prisionera la última chispa de la luz.
+Pero mientras la esperanza viva en el héroe, la oscuridad nunca podrá ganar por completo. Porque la luz del mundo no solo está en los cielos, sino también en el corazón de quienes nunca se rinden. 
+    </p>
+    <p>
+      Tú eres el elegido para restaurar el equilibrio viaja por distintos escenarios y decide el futuro de este universo.
+    </p>
+  </section>
+
+  <h2>Personaje</h2>
+  <div class="personajes">
+    <div class="personaje" onclick="seleccionar('personaje', 1)">
+      <img src="img/personaje .png" alt="Personaje 1">
+      <p><b>Kimg</b></p>
+      <p class="descripcion">Un campesino que con la pérdida de la luz perdió sus cultivos y ahora su misión es recuperar la luz.</p>
+    </div>
+    </div>
+  </div>
+
+  <h2>Escenarios</h2>
+  <div class="escenarios">
+    <div class="escenario" onclick="seleccionar('escenario', 1)">
+      <img src="img/N..png" alt="Escenario 1">
+      <p>Bosque</p>
+    </div>
+    <div class="escenario" onclick="seleccionar('escenario', 2)">
+      <img src="GrassLand_Example (1).png" alt="Escenario 2">
+      <p>Bosque</p>
+    </div>
+    <div class="escenario" onclick="seleccionar('escenario', 3)">
+      <img src="1PRIMERA PARTE JUEGO (6).png" alt="Escenario 3">
+      <p>Cueva oscura</p>
+    </div>
+    <div class="escenario" onclick="seleccionar('escenario', 4)">
+      <img src="2GUNDA PARTE JUEGO.png" alt="Escenario 4">
+      <p>Cueva oscura</p>
+    </div>
+    <div class="escenario" onclick="seleccionar('escenario', 5)">
+      <img src="img/3parte del juego.png" alt="Escenario 5">
+      <p>Cueva oscura</p>
+    </div>
+    <div class="escenario" onclick="seleccionar('escenario', 6)">
+      <img src="4cuarta parte juego.png" alt="Escenario 6">
+      <p>Cueva Oscura</p>
+    </div>
+  </div>
+
+  <div id="resultado">Esperamos que les guste</div>
+
+  <script>
+    let personajeSeleccionado = null;
+    let escenarioSeleccionado = null;
+
+    function seleccionar(tipo, id) {
+      let elementos = document.querySelectorAll("." + tipo);
+      elementos.forEach(el => el.classList.remove("seleccionado"));
+
+      let elegido = elementos[id - 1];
+      elegido.classList.add("seleccionado");
+
+      if (tipo === "personaje") {
+        personajeSeleccionado = "Personaje " + id;
+      } else {
+        escenarioSeleccionado = "Escenario " + id;
+      }
+
+      actualizarResultado();
+    }
+
+    function actualizarResultado() {
+      let resultado = document.getElementById("resultado");
+      if (personajeSeleccionado && escenarioSeleccionado) {
+        resultado.textContent = "Has elegido " + personajeSeleccionado + " en " + escenarioSeleccionado + " 🎉";
+      } else if (personajeSeleccionado) {
+        resultado.textContent = "Has elegido " + personajeSeleccionado + ". Ahora selecciona un escenario.";
+      } else if (escenarioSeleccionado) {
+        resultado.textContent = "Has elegido " + escenarioSeleccionado + ". Ahora selecciona un personaje.";
+      } else {
+        
+      }
+    }
+  </script>
+</body>
+</html>
